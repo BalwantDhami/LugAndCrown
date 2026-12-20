@@ -1,0 +1,6 @@
+@Lug_crown_HostAddress = http://localhost:5018
+
+GET {{Lug_crown_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
