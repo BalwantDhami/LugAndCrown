@@ -1,4 +1,14 @@
 # LugAndCrown
+
+For date-wise development records and project updates, see [Project Documentation](PROJECT-DOCUMENTATION.md).
+
+## Backend Structure
+
+- **Presentation/API:** ASP.NET Core project at the repository root (`Lug&crown.csproj`), containing controllers and application startup.
+- **Business:** `Business/LugAndCrown.Business.csproj`, containing authentication use cases, contracts, domain models, and service interfaces.
+- **Data access:** `DataAccess/LugAndCrown.DataAccess.csproj`, containing EF Core persistence, repository implementations, and Google identity validation.
+- Dependencies flow from the API to the business and data-access tiers, and from data access to business abstractions. The business tier does not depend on the data-access tier.
+
 Lug & Crown is more than an online watch store. It's a celebration of timeless craftsmanship, elegance, and the stories behind every timepiece. Your vision of bringing antique watches back to life gives the brand a distinctive identity.
 
 Here are three beautifully crafted descriptions, each with a different style.
