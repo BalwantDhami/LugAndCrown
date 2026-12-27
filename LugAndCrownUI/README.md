@@ -10,7 +10,19 @@ To start a local development server, run:
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Before the first run, create and trust the local HTTPS certificate:
+
+```bash
+npm run setup:https
+```
+
+Then start the server:
+
+```bash
+npm start
+```
+
+Open `https://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
 ## Code scaffolding
 

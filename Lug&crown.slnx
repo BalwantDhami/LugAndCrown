@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="Business/LugAndCrown.Business.csproj" />
+  <Project Path="DataAccess/LugAndCrown.DataAccess.csproj" />
   <Project Path="Lug&amp;crown.csproj" />
 </Solution>
