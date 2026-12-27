@@ -20,6 +20,7 @@ var issuer = jwtSettings["Issuer"]
 var audience = jwtSettings["Audience"]
     ?? throw new InvalidOperationException("Authentication:Jwt:Audience is not configured.");
 
+builder.Services.AddApplicationInsightsTelemetry();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
