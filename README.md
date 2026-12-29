@@ -9,6 +9,12 @@ For date-wise development records and project updates, see [Project Documentatio
 - **Data access:** `DataAccess/LugAndCrown.DataAccess.csproj`, containing EF Core persistence, repository implementations, and Google identity validation.
 - Dependencies flow from the API to the business and data-access tiers, and from data access to business abstractions. The business tier does not depend on the data-access tier.
 
+## Logging and monitoring
+
+The API writes structured `ILogger` messages to the console during local development. ASP.NET Core and Entity Framework Core diagnostics use the same logging pipeline. Azure Application Insights collects request, dependency, exception, and application log telemetry when configured.
+
+For Azure, set the App Service application setting `APPLICATIONINSIGHTS_CONNECTION_STRING` to the connection string from your Application Insights resource. For local testing, set the same environment variable or configure `ApplicationInsights:ConnectionString` using .NET user secrets. No connection string is committed to this repository. Application logs are emitted at Information and above; Microsoft framework logs are limited to Warning and above.
+
 Lug & Crown is more than an online watch store. It's a celebration of timeless craftsmanship, elegance, and the stories behind every timepiece. Your vision of bringing antique watches back to life gives the brand a distinctive identity.
 
 Here are three beautifully crafted descriptions, each with a different style.

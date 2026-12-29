@@ -1,0 +1,400 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f5f3ef;
+  color: #201e1b;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dashboard {
+  min-height: 100vh;
+}
+
+.topbar {
+  background: linear-gradient(to bottom, #f1f1f1 0 48px, #fff 48px 100%);
+  border-bottom: 1px solid #ece8e2;
+}
+
+.utilitybar__inner,
+.topbar__inner,
+.navigation__inner {
+  width: min(1440px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+.utilitybar {
+  background: transparent;
+}
+
+.utilitybar__inner {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.phone-list,
+.topbar__actions {
+  display: flex;
+  align-items: center;
+}
+
+.phone-list {
+  gap: 24px;
+}
+
+.phone-list a,
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #767676;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.4px;
+}
+
+.phone-list svg {
+  width: 15px;
+  height: 15px;
+}
+
+.mobile-icon {
+  fill: none;
+  stroke: #767676;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.whatsapp-icon {
+  width: 18px !important;
+  height: 18px !important;
+  fill: #62c268;
+  stroke: #62c268;
+  stroke-width: 0.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.whatsapp-icon path:last-child {
+  fill: #fff;
+  stroke: #fff;
+}
+
+.topbar__inner {
+  position: relative;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: block;
+  width: 280px;
+  height: 78px;
+  overflow: hidden;
+}
+
+.brand__logo {
+  width: 100%;
+  height: 116%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
+
+.topbar__date {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #9e1b22;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 700;
+}
+
+.topbar__actions {
+  gap: 26px;
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.action-link svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: #767676;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.action-link small {
+  color: #9b9b9b;
+  font-size: 10px;
+  text-transform: lowercase;
+}
+
+.phone-list a:hover,
+.action-link:hover,
+.navigation__inner a:hover {
+  color: #9e1b22;
+}
+
+.action-link:hover svg {
+  stroke: #9e1b22;
+}
+
+.navigation {
+  background: #fff;
+  border-bottom: 1px solid #dedbd6;
+}
+
+.navigation__inner {
+  min-height: 58px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 24px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.navigation__inner a {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.hero {
+  position: relative;
+  width: min(1440px, calc(100% - 64px));
+  height: clamp(520px, 69vh, 760px);
+  margin: 24px auto 0;
+  overflow: hidden;
+  background: #d5d4d1;
+}
+
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 700ms ease, visibility 700ms ease;
+}
+
+.hero__slide--active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+
+.hero__slide img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.05) 25%, rgba(0, 0, 0, 0.62) 100%);
+}
+
+.hero__content {
+  position: absolute;
+  top: 50%;
+  right: clamp(48px, 8vw, 135px);
+  width: min(520px, 42%);
+  transform: translateY(-50%);
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.hero__eyebrow {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 4vw, 58px);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.hero__description {
+  max-width: 470px;
+  margin: 22px auto 30px;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.hero__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 30px;
+  background: #fff;
+  color: #201e1b;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+
+.hero__button:hover {
+  background: #9e1b22;
+  color: #fff;
+}
+
+.hero__dots {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 28px;
+  display: flex;
+  gap: 12px;
+  transform: translateX(-50%);
+}
+
+.hero__dots button {
+  width: 28px;
+  height: 3px;
+  padding: 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+}
+
+.hero__dots button.hero__dot--active {
+  background: #fff;
+}
+
+@media (max-width: 900px) {
+  .utilitybar__inner,
+  .topbar__inner,
+  .navigation__inner,
+  .hero {
+    width: calc(100% - 32px);
+  }
+
+  .phone-list {
+    gap: 12px;
+  }
+
+  .phone-list a:nth-child(2) {
+    display: none;
+  }
+
+  .topbar__actions {
+    gap: 14px;
+  }
+
+  .topbar__actions .action-link span {
+    display: none;
+  }
+
+  .hero {
+    height: 620px;
+  }
+
+  .hero__overlay {
+    background: rgba(0, 0, 0, 0.38);
+  }
+
+  .hero__content {
+    right: 40px;
+    left: 40px;
+    width: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .utilitybar__inner {
+    min-height: 42px;
+  }
+
+  .phone-list {
+    gap: 8px;
+  }
+
+  .phone-list a:nth-child(2),
+  .phone-list a:nth-child(3) {
+    display: none;
+  }
+
+  .phone-list a {
+    font-size: 10px;
+  }
+
+  .topbar__actions {
+    gap: 12px;
+  }
+
+  .topbar__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 84px;
+  }
+
+  .brand {
+    width: 190px;
+    height: 64px;
+  }
+
+  .topbar__date {
+    position: static;
+    transform: none;
+    max-width: 145px;
+    font-size: 12px;
+    line-height: 1.35;
+    text-align: right;
+  }
+
+  .hero {
+    width: 100%;
+    height: calc(100vh - 134px);
+    min-height: 560px;
+    margin-top: 0;
+  }
+
+  .hero__content {
+    right: 24px;
+    left: 24px;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .hero__description {
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,105 @@
+<div class="dashboard">
+  <header class="topbar">
+    <div class="utilitybar">
+      <div class="utilitybar__inner">
+        <div class="phone-list" aria-label="Phone numbers">
+          <a href="tel:+918725028882">
+            <svg class="mobile-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="7" y="2" width="10" height="20" rx="2" />
+              <path d="M10 5h4M11 19h2" />
+            </svg>
+            <span>+91 87250 28882</span>
+          </a>
+          <a href="tel:+918725028887">
+            <svg class="mobile-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="7" y="2" width="10" height="20" rx="2" />
+              <path d="M10 5h4M11 19h2" />
+            </svg>
+            <span>+91 87250 28887</span>
+          </a>
+          <a href="tel:+919773542630">
+            <svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.4-4.8a8.5 8.5 0 1 1 16.1-4Z" />
+              <path d="M8.2 7.7c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.3.1.5-.1.7l-.6.7c-.2.2-.1.4 0 .6.5.9 1.2 1.6 2.1 2.1.2.1.4.2.6-.1l.7-.8c.2-.2.4-.3.7-.2l1.7.8c.3.1.4.3.4.5 0 .3-.1 1.3-.8 1.8-.6.5-1.4.7-2.3.5-1.1-.3-2.5-.9-4-2.4-1.2-1.2-2-2.6-2.3-3.7-.3-.9-.1-1.7.2-2.2Z" />
+            </svg>
+            <span>+91 97735 42630</span>
+          </a>
+        </div>
+
+        <div class="topbar__actions">
+          <a class="action-link" href="#" aria-label="Wishlist">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z" />
+            </svg>
+            <span>Wishlist</span>
+          </a>
+          <a class="action-link" href="#" aria-label="Shopping cart">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 3h2l2.2 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L20.5 7H6M10 21a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm9 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z" />
+            </svg>
+            <span>Cart</span>
+          </a>
+          <a class="action-link" href="/login" aria-label="Login or sign up">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm-8 9a8 8 0 0 1 16 0" />
+            </svg>
+            <span>Login <small>or</small> Signup</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar__inner">
+      <a class="brand" href="/" aria-label="Lug and Crown home">
+        <img
+          class="brand__logo"
+          src="gallary/Lug%26Crown%20Luxury%20Watch%20Logo.png"
+          alt="Lug and Crown luxury watch logo"
+        />
+      </a>
+      <time class="topbar__date" [attr.datetime]="currentDate">{{ currentDate }}</time>
+    </div>
+  </header>
+
+  <nav class="navigation" aria-label="Primary navigation">
+    <div class="navigation__inner">
+      <a href="#">Shop by Brand</a>
+      <a href="#">Men's Watch</a>
+      <a href="#">Women's Watch</a>
+      <a href="#">Gifting</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" aria-label="Featured watches">
+      @for (slide of slides; track slide.image; let i = $index) {
+        <article
+          class="hero__slide"
+          [class.hero__slide--active]="currentSlide() === i"
+          [attr.aria-hidden]="currentSlide() !== i"
+        >
+          <img [src]="slide.image" [alt]="slide.alt" />
+          <div class="hero__overlay"></div>
+          <div class="hero__content">
+            <p class="hero__eyebrow">{{ slide.eyebrow }}</p>
+            <h1>{{ slide.title }}</h1>
+            <p class="hero__description">{{ slide.description }}</p>
+            <a class="hero__button" href="#">Discover now</a>
+          </div>
+        </article>
+      }
+
+      <div class="hero__dots" aria-label="Choose a featured slide">
+        @for (slide of slides; track slide.image; let i = $index) {
+          <button
+            type="button"
+            [class.hero__dot--active]="currentSlide() === i"
+            [attr.aria-label]="'Show slide ' + (i + 1)"
+            [attr.aria-current]="currentSlide() === i ? 'true' : null"
+            (click)="showSlide(i)"
+          ></button>
+        }
+      </div>
+    </section>
+  </main>
+</div>
